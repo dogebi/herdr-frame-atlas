@@ -1,0 +1,233 @@
+{
+  "duration": 1269,
+  "video": {
+    "id": "1AlbTXb8oPc",
+    "title": "허더로 LLM 오케스트레이션 액기스 모음",
+    "channel": "코드팩토리",
+    "date": "2026-10-29",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  "chapters": [
+    {
+      "start": 0,
+      "end": 71,
+      "kind": "intro",
+      "keyT": 40,
+      "title": "창을 여러 개 켜는 일부터 줄이자",
+      "point": "프로젝트마다 창을 열어 일을 배정하고 병렬로 돌리는 방식은 금방 번거로워진다. 그래서 AI가 다른 에이전트를 띄우고, 작업을 넘기고, 서로 소통하게 만든 워크플로를 소개한다. 오늘의 도구는 터미널 UI 허더(Herdr)다.",
+      "screen": [
+        "인트로는 편집된 몽타주: 검은 화면 중앙의 원형 얼굴 카메라, 하단에 'So easy' 자막",
+        "실제 작업 화면은 좌우 2분할: 왼쪽 Claude Code v2.1.311(Opus 5.5 high effort), 오른쪽 OpenAI Codex v0.165.0(YOLO mode)",
+        "각 페인 하단에 모델·비용·권한 모드가 한 줄로 붙는다 (예: Opus 5.5 · $0.00 ($0.00/h) · bypass permissions on)",
+        "상단 상태바에 Claude 5h·주간 사용량과 Codex 주간 사용량이 함께 표시된다"
+      ],
+      "steps": [
+        "여러 구독(클로드·코덱스·기타 플랜)을 쓰면서 창을 하나씩 켜고 지시하는 방식의 한계를 짚는다",
+        "오늘 다룰 범위를 예고: 허더 소개, 로컬 오케스트레이션, 여러 맥을 원격에서 병렬 제어",
+        "결과물을 먼저 보여주고(에이전트가 에이전트를 띄우는 장면) 뒤에서 세팅을 설명하는 구성"
+      ],
+      "do": [
+        "터미널 에뮬레이터는 Ghostty를 권장(러스트 기반, 가볍고 빠름). 이미 쓰는 터미널이 있으면 그대로 써도 된다",
+        "허더 자체가 TUI이므로 터미널 엔진 성능이 곧 체감 속도가 된다"
+      ]
+    },
+    {
+      "start": 71,
+      "end": 236,
+      "kind": "setup",
+      "keyT": 95,
+      "title": "설치: herdr.dev 한 줄, 그리고 세 가지 화면",
+      "point": "설치는 공식 문서(herdr.dev)의 한 줄 스크립트로 끝난다. 실행하면 사이드바(머신·워크스페이스·에이전트)와 메인 페인으로 나뉜 화면이 나오고, 왼쪽 아래 New로 탭을 만들고 우클릭으로 분할한다.",
+      "screen": [
+        "herdr.dev 문서 화면: Latest 0.9.5, 좌측 목차(Start here, Using Herdr, Configure, Reference, Build for Herdr, Help)",
+        "설치 섹션의 명령 블록: Linux/macOS는 curl -fsSL https://herdr.dev/install.sh | sh, Windows는 irm https://herdr.dev/install.ps1 | iex",
+        "같은 페이지에 Homebrew·mise·Nix·수동 다운로드·Windows 아카이브 설치가 이어서 정리돼 있다",
+        "허더 화면: 상단 탭(Demo, Demo 2, +), 좌측 사이드바 상단 워크스페이스 목록, 하단 agents 목록(로컬/그룹)"
+      ],
+      "steps": [
+        "Ghostty를 설치하고 herdr를 실행하면 첫 화면이 뜬다",
+        "레이아웃은 세 가지만 알면 된다: 사이드바 / 메인 페인 / 왼쪽 아래 New",
+        "New를 누르면 탭이 생기고, 탭 제목은 우클릭으로 이름을 바꾼다",
+        "탭 안에서 claude를 띄우고, 우클릭 → Split right로 코덱스를 옆에 붙인다"
+      ],
+      "do": [
+        "Linux/macOS: curl -fsSL https://herdr.dev/install.sh | sh",
+        "Windows: powershell -ExecutionPolicy Bypass -c \"irm https://herdr.dev/install.ps1 | iex\"",
+        "실행: herdr (또는 herdr --help로 현재 명령 확인)"
+      ]
+    },
+    {
+      "start": 236,
+      "end": 363,
+      "kind": "layout",
+      "keyT": 250,
+      "title": "분할과 상태 — 어느 페인이 일하고 있는지 읽기",
+      "point": "분할은 마우스 우클릭 메뉴와 Ctrl-B 프리픽스 단축키 두 갈래로 한다. 에이전트가 일하는 동안 사이드바에 대기 표시가 뜨고, 끝나면 초록 마크로 돌아온다. X 표시는 권한 승인 같은 이유로 막힌 상태다.",
+      "screen": [
+        "우클릭 컨텍스트 메뉴: Rename pane / Split right / Split down / Zoom / Move right·Move to pane / Close pane",
+        "4분할 화면: 위 좌우에 Claude Code와 Codex, 아래 두 개는 빈 셸 프롬프트",
+        "페인 하단 상태줄: Context Remaining: TBD, $0.00 ($0.00/h), 'bypass permissions on (shift+tab to cycle) · 2 agents'",
+        "업데이트 알림 한 줄: 'Update installed · /restart to apply'",
+        "사이드바 agents 목록의 상태 아이콘: 체크(완료) · 동그라미(대기) · X(막힘)"
+      ],
+      "steps": [
+        "claude와 codex를 각각 다른 페인에 띄워 같은 폴더에서 동시에 대화한다",
+        "질문을 던지면 해당 에이전트에 웨이팅 표시가 뜨고, 끝나면 초록 마크로 돌아온다",
+        "완료된 에이전트와 대기 중인 에이전트를 필터로 나눠 확인한다",
+        "X 표시가 붙은 에이전트는 열어서 옵션·권한을 확인하고 승인한다"
+      ],
+      "do": [
+        "Ctrl-B → V 세로 분할, Ctrl-B → - 가로 분할, Ctrl-B → Z 포커스 페인 줌(다시 누르면 복귀)",
+        "글자가 작아 읽기 어려우면 줌을 쓴다. 포커스된 페인은 테두리 색이 바뀐다"
+      ]
+    },
+    {
+      "start": 363,
+      "end": 540,
+      "kind": "worktree",
+      "keyT": 380,
+      "title": "워크트리를 만들고 워크스페이스에 붙이기",
+      "point": "\"피처-업데이트 워크트리를 생성하고 워크스페이스에 등록해 줘\"라고 말하면, 허더 스킬이 git worktree를 만들고 사이드바에 워크스페이스로 등록한다. 독립 공간이 필요 없으면 현재 탭 오른쪽에 페인만 만들어 그 안에서 에이전트를 돌린다.",
+      "screen": [
+        "Codex 초기 화면의 안내: /init, /status, /permissions, /model, /review 와 'permissions: YOLO mode'",
+        "편집 오버레이 문구: '이렇게 해봐요. README.md 파일'",
+        "명령 실행 로그가 에이전트 답변 안에 접혀서 표시된다 (Explored / Ran + 접기)",
+        "사이드바 상단에 새 워크스페이스(feature/update)가 추가된 상태"
+      ],
+      "steps": [
+        "README2.md를 만들고 기초 커밋을 해서 레포 상태를 정리한다",
+        "워크트리 생성 + 워크스페이스 등록을 한 문장으로 요청하면 스킬이 사이드바까지 처리한다",
+        "같은 워크트리에서 페인만 늘리고 싶을 때는 \"현재 탭 오른쪽에 코덱스로 페인 생성해 줘\"라고 한다",
+        "탭은 워크스페이스 안의 독립 공간: 같은 폴더와 스킬을 공유하면서 주제별로 분리된다"
+      ],
+      "do": [
+        "워크트리 = 브랜치 단위 독립 작업장, 워크스페이스 = 사이드바 그룹, 탭 = 워크스페이스 안의 독립 화면",
+        "프로그래밍 작업이 많다면 워크트리를 독립 운영하는 쪽이 유리하다(영상의 판단)"
+      ]
+    },
+    {
+      "start": 540,
+      "end": 718,
+      "kind": "agent",
+      "keyT": 560,
+      "title": "코덱스에게 오퍼스를 부르게 하기",
+      "point": "메인 에이전트(코덱스)에게 \"오퍼스 5.5 하이 패널을 현재 탭에서 생성하고 … 만들어 줘\"라고 말하면, 허더 스킬이 패널 생성·모델 선택·프롬프트 작성·권한 모드까지 알아서 처리한다. 대화 컨텍스트는 원래 페인에 남는다.",
+      "screen": [
+        "에이전트가 직접 실행한 허더 CLI: herdr agent start stock-opus --kind claude --pane …",
+        "이어서 herdr agent prompt stock-opus '…' 와 herdr agent read stock-opus --source visible --lines 65",
+        "답변 요약: '현재 탭에 stock-opus 패널을 만들었고, Opus 5.5 · High effort 설정을 확인했습니다…'",
+        "오른쪽 페인에 클로드 코드가 실제로 떠서 한국어로 작업 계획을 출력한다",
+        "하단에 Context Remaining·비용·'auto mode on (shift+tab to cycle) · 2 agents'"
+      ],
+      "steps": [
+        "코덱스에 \"주식 차트 모니터링 프로그램 만들 건데 기본 기능 세 가지만 리스트업해 줘\"라고 요청한다",
+        "대화를 계속 이어가야 하므로 작업은 새 세션(새 페인)으로 넘긴다",
+        "\"오퍼스 5.5 하이 패널을 현재 탭에서 생성하고, 기획한 세 기능이 있는 차트 사이트를 Next.js로 만들어 줘\"라고 지시한다",
+        "허더 스킬이 패널 생성 → 클로드 실행 → 바이패스 권한 → 프롬프트 작성까지 한 번에 처리한다",
+        "작업이 끝나면 결과가 원래 대화로 돌아와 보고된다"
+      ],
+      "do": [
+        "지시문에 모델·추론 강도·패널 위치·권한 모드를 함께 적으면 메타프롬프팅까지 자동으로 이어진다",
+        "직접 분할하지 않아도 된다: 자연어 한 문장이 레이아웃 변경이 된다"
+      ]
+    },
+    {
+      "start": 718,
+      "end": 915,
+      "kind": "parallel",
+      "keyT": 760,
+      "title": "같은 요청을 세 모델에 동시에 던지기",
+      "point": "\"현재 탭에서 오퍼스 5.5 세 개를 만들어서 각 컨셉을 동시에 작업해 줘\"라고 하면 패널 세 개가 한 번에 생긴다. 모델과 추론 강도(F2)를 다르게 섞어 던지고, 마음에 드는 결과만 골라 머지한다.",
+      "screen": [
+        "편집 오버레이: 옵션 1·2·3 카드가 드래그되며 배치되는 모션 그래픽('뭐 이제고쳐뭐고 하죠 그죠 그럴 필요가' 자막과 함께)",
+        "뒤로 레이싱 게임 요소 3가지와 세 컨셉 제안 대화가 지나간다",
+        "실제 화면에서는 Opus 5.5 패널 여러 개가 각자 'install three.js and playwright in scratchpad' 같은 작업을 수행",
+        "각 페인 하단: Context Remaining 68%, $0.00, 'working · 28k tokens · thinking with high effort'"
+      ],
+      "steps": [
+        "레이싱 게임의 핵심 요소 3가지를 먼저 뽑고, 그 기능이 들어간 컨셉 3안을 추천받는다",
+        "한 문장으로 패널 3개를 생성해 각 컨셉을 독립 작업으로 분배한다",
+        "모델(코덱스·오퍼스·미니맥스 등)과 추론 강도를 다르게 섞어 병렬로 돌린다",
+        "결과는 워크트리별로 받고, 가장 마음에 드는 것만 머지한다"
+      ],
+      "do": [
+        "하나 끝나기를 기다렸다 다시 시키는 대신 3·5·7개를 동시에 던져 시간을 아낀다",
+        "컨셉별로 폴더를 독립시키면 결과 비교와 머지가 쉬워진다"
+      ]
+    },
+    {
+      "start": 915,
+      "end": 1057,
+      "kind": "remote",
+      "keyT": 950,
+      "title": "같은 와이파이의 맥을 머신으로 등록",
+      "point": "같은 네트워크에 있는 컴퓨터는 자동으로 목록에 잡히고, \"머신스에 컴퓨터 전부 등록해 줘\" 한마디로 등록된다. 등록된 머신에서 New를 누르면 그 컴퓨터의 터미널이 열리고, 프롬프트는 원격 CPU·GPU에서 처리된다.",
+      "screen": [
+        "에이전트 답변: '허더의 현재 등록되어진 Remote 컴퓨터 확인해줘' → herdr machine list / herdr machine status --json 실행",
+        "결과 표: 이름 Company Mac · SSH 주소 jihochoi@100.74.177.36 · 세션 default · 상태 활성화·연결가능",
+        "사이드바에 'Company Mac' 섹션과 그 아래 워크스페이스(v-cut, ux-round-2026-09, token-meter, herdr-board)가 따로 표시",
+        "에이전트가 스스로 'SKIP if a Herdr skill is already in your context. Otherwise run: herdr --skill'까지 확인"
+      ],
+      "steps": [
+        "등록된 리모트 컴퓨터를 확인해 달라고 요청하면 머신 목록과 상태가 표로 나온다",
+        "같은 와이파이·랜이면 별도 설정 없이 등록 가능하고, 개수 제한은 없다",
+        "머신을 고르고 New를 누르면 그 컴퓨터에서 코덱스가 실행된다",
+        "먼 곳의 맥 여러 대를 등록해 두고 작업을 나눠 보낼 수 있다"
+      ],
+      "do": [
+        "SSH를 직접 치지 않고 머신 등록으로 접근한다. E2E 테스트를 원격에 몰아두기 좋다",
+        "로컬이 꺼지거나 GPU 스파이크가 나도 원격에서 계속 돌릴 수 있다"
+      ]
+    },
+    {
+      "start": 1057,
+      "end": 1192,
+      "kind": "remote",
+      "keyT": 1080,
+      "title": "한 탭에 로컬 1 + 원격 2, 동시에 굴리기",
+      "point": "\"패널 3개를 현재 탭에 만들어줘. 하나는 현재 로컬 컴퓨터에서 실행하고 두 개는 Company Mac Remote Machine에서 실행해서 3가지 컨셉 구현해줘\" → 한 탭 안에서 로컬 1개와 원격 2개가 동시에 돈다. 원격 페인은 데이터·CPU·GPU 모두 원격 머신을 쓴다.",
+      "screen": [
+        "프롬프트 원문이 화면에 그대로 남는다: '패널 3개를 현재 탭에 만들어줘. 하나는 현재 로컬 컴퓨터에서 실행하고 두 개는 Company Mac Remote Machine에서 실행해서 3가지 컨셉 구현해줘'",
+        "에이전트가 실행한 명령: herdr agent start race-gravity --kind claude --pane wE:pC --model claude-opus-5-5 --effort high --permission-mode auto",
+        "이어서 race-downhill, race-neon 생성 후 herdr agent get / herdr agent read로 세 페인 상태를 동시에 읽는다",
+        "답변 요약: '로컬 패널 하나와 Company Mac 원격 패널 두 개로 구성합니다. 기존 작업 진행 상황과 권한 연결을 먼저 확인해 중복 작업 없이 이어가겠습니다.'"
+      ],
+      "steps": [
+        "세 패널 요청을 로컬 1 · 원격 2로 분배해 한 번에 생성한다",
+        "원격 페인은 SSH로 붙은 원격 세션에서 실행되므로 호스트명이 로컬과 다르게 보인다",
+        "각 페인의 상태와 출력을 herdr agent read로 모아 확인한다",
+        "E2E 테스트 100건을 10대로 나눠 던지는 식으로 확장할 수 있다"
+      ],
+      "do": [
+        "역할을 나눈다: 대화·관리는 로컬, 무거운 실행은 원격",
+        "원격 머신에는 의존성·브라우저 같은 실행 환경을 미리 깔아 둔다"
+      ]
+    },
+    {
+      "start": 1192,
+      "end": 1269,
+      "kind": "remote",
+      "keyT": 1215,
+      "title": "다른 네트워크는 Tailscale로 같은 동네 만들기",
+      "point": "같은 와이파이가 아니면 VPN으로 같은 네트워크처럼 묶는다. Tailscale을 설치해 컴퓨터를 같은 테일넷에 등록해 두면, 카페에서도 회사 맥에 허더로 접근할 수 있다. 연결은 필요할 때만 켠다.",
+      "screen": [
+        "클로드 세션이 한국어로 작업 설명을 출력하는 화면(원격·로컬 구분 설명)",
+        "경고 두 줄: 'Remote Control disconnected — OAuth token unavailable', 'less than 25% of your weekly limit left'",
+        "오른쪽 Codex 페인은 gpt-6-astra medium으로 대기",
+        "마무리 인사와 구독·알림 요청 자막"
+      ],
+      "steps": [
+        "Tailscale을 설치하고 각 컴퓨터를 같은 테일넷에 등록한다",
+        "필요할 때만 연결을 켜면 허더에서 원격 머신이 같은 네트워크처럼 보인다",
+        "무료 티어로 시작하고 머신이 늘면 유료를 검토한다",
+        "영상 마무리: 구독·알림·좋아요 요청"
+      ],
+      "do": [
+        "Tailscale 무료 플랜으로 개인 맥 몇 대는 충분히 묶을 수 있다(영상 기준)",
+        "원격 제어가 끊기면 OAuth 토큰 만료를 먼저 의심한다 — 화면에도 그 경고가 뜬다"
+      ]
+    }
+  ]
+}
