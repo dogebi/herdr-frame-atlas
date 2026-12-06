@@ -11,6 +11,7 @@
   let chapter = 0;
   let list = A.frames.slice();      // 현재 필터 결과
   let lbIndex = -1;
+  let lbT = 0;                      // 라이트박스에 열린 프레임 시각(1:1 확대용)
   let view = 'frame';               // 'frame' = 원본 픽셀, 'svg' = 벡터 도해
 
   /* ---------- 테마 · 밀도 ---------- */
@@ -252,6 +253,7 @@
     $('lb-img').src = `./frames/f_${pad4(f.t)}.webp`;
     $('lb-img').setAttribute('srcset', `./frames/thumb/f_${pad4(f.t)}.webp 480w, ./frames/f_${pad4(f.t)}.webp 1600w`);
     $('lb-img').setAttribute('sizes', '(max-width:1050px) 92vw, min(900px, 62vw)');
+    lbT = f.t;
     $('lb-img').alt = `${time(f.t)} 프레임`;
     $('lb-time').textContent = time(f.t);
     const nLines = f.o ? f.o.split('\n').length : 0;
@@ -268,10 +270,27 @@
   }
   function closeLightbox() {
     lb.classList.remove('on');
+    lb.classList.remove('zoom');
     document.body.style.overflow = '';
     lbIndex = -1;
   }
-  $('lb-close').addEventListener('click', closeLightbox);
+  const lbZoomBtn = $('lb-zoom');
+  function setZoom(on) {
+    lb.classList.toggle('zoom', on);
+    lbZoomBtn.setAttribute('aria-pressed', String(on));
+    lbZoomBtn.textContent = on ? '화면 맞춤' : '1:1 확대';
+    const img = $('lb-img');
+    if (on) {
+      img.setAttribute('srcset', `./frames/f_${pad4(lbT)}.webp 1600w`);
+      img.setAttribute('sizes', '1600px');
+    } else {
+      img.setAttribute('srcset', `./frames/thumb/f_${pad4(lbT)}.webp 480w, ./frames/f_${pad4(lbT)}.webp 1600w`);
+      img.setAttribute('sizes', '(max-width:1050px) 92vw, min(900px, 62vw)');
+    }
+  }
+  lbZoomBtn.addEventListener('click', () => setZoom(!lb.classList.contains('zoom')));
+  $('lb-img').addEventListener('click', () => setZoom(!lb.classList.contains('zoom')));
+  $('lb-close').addEventListener('click', () => { setZoom(false); closeLightbox(); });
   $('lb-prev').addEventListener('click', () => openLightbox(lbIndex - 1));
   $('lb-next').addEventListener('click', () => openLightbox(lbIndex + 1));
   lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });

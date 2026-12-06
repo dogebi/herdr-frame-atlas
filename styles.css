@@ -158,7 +158,10 @@ footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;paddin
 .lb-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}
 .lb-head b{font:13px ui-monospace,monospace;letter-spacing:.04em}
 .lb-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:18px;align-items:start}
-.lb img{width:100%;height:auto;border:1px solid var(--rule);background:var(--screen);border-radius:2px}
+.lb img{width:100%;height:auto;border:1px solid var(--rule);background:var(--screen);border-radius:2px;cursor:zoom-in}
+.lb.zoom .lb-body{grid-template-columns:1fr}
+.lb.zoom .lb-side{display:none}
+.lb.zoom img{width:auto;max-width:none;cursor:zoom-out}
 .lb-side{border:1px solid var(--rule);background:var(--card);border-radius:3px;padding:14px 16px;max-height:calc(100vh - 120px);overflow:auto}
 .lb-side h4{margin:14px 0 6px;font:11px ui-monospace,monospace;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
 .lb-side h4:first-child{margin-top:0}

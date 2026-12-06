@@ -11,7 +11,7 @@
 let chosen;try{chosen=localStorage.getItem('herdr-atlas-theme')}catch{}
 document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 </script>
-<link rel="stylesheet" href="./styles.css?v=6">
+<link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -72,7 +72,7 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
           <div class="frame-top"><span id="key-label">FRAME 01</span><span id="key-time">00:00</span></div>
           <div class="pair" id="key-pair" hidden>
             <figure>
-              <img id="pair-frame" src="./key/key-01.webp" width="1600" height="900" alt="원본 프레임" loading="lazy">
+              <img id="pair-frame" src="./key/key-01.webp" width="1920" height="1080" alt="원본 프레임" loading="lazy">
               <figcaption id="pair-frame-cap">원본 프레임 · 00:00</figcaption>
             </figure>
             <figure>
@@ -80,7 +80,7 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
               <figcaption>벡터 도해 · 재구성</figcaption>
             </figure>
           </div>
-          <img id="key-image" src="./key/key-01.webp" width="1600" height="900" alt="챕터 대표 프레임">
+          <img id="key-image" src="./key/key-01.webp" width="1920" height="1080" alt="챕터 대표 프레임">
           <figcaption><span id="key-source">원본 프레임</span><a id="key-open" href="./key/key-01.webp" target="_blank" rel="noopener noreferrer">원본 크기로 보기 ↗</a></figcaption>
         </figure>
         <div class="scene-actions">
@@ -209,6 +209,7 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
     <span id="lb-ch" class="small-label"></span>
     <a id="lb-watch" class="small-label" href="#" target="_blank" rel="noopener noreferrer">원본에서 보기 ↗</a>
     <span class="lb-nav">
+      <button class="pill" id="lb-zoom" type="button" aria-pressed="false">1:1 확대</button>
       <button class="pill" id="lb-prev" type="button">←</button>
       <button class="pill" id="lb-next" type="button">→</button>
       <button class="pill" id="lb-close" type="button">닫기</button>
@@ -227,6 +228,6 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
 
 <noscript><p class="shell">이 사이트의 프레임 탐색에는 JavaScript가 필요합니다. <a href="https://youtu.be/1AlbTXb8oPc">원본 영상 보기</a>.</p></noscript>
 <script src="./data.js?v=4"></script>
-<script src="./app.js?v=5"></script>
+<script src="./app.js?v=6"></script>
 </body>
 </html>
