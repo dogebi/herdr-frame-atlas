@@ -466,6 +466,12 @@
       fresh.slice(0, 14).forEach(l => {
         const p = document.createElement('p'); p.textContent = l; nh.append(p);
       });
+      if (fresh.length > 14) {
+        const p = document.createElement('p');
+        p.className = 'study-more';
+        p.textContent = `+${fresh.length - 14}줄 더 — 아래 「화면에서 읽힌 텍스트」를 펼치면 강조되어 있습니다.`;
+        nh.append(p);
+      }
     }
     $('st-ocrcount').textContent = `${lines.length}줄`;
     const oh = $('st-ocr');

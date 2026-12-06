@@ -237,6 +237,7 @@ footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;paddin
 .study-block>summary::before{content:"▸";color:var(--accent);font-size:10px}
 .study-block[open]>summary::before{content:"▾"}
 .study-new p{margin:0 0 6px;font:12.5px ui-monospace,monospace;line-height:1.5;background:color-mix(in srgb,var(--accent) 13%,transparent);border-left:2px solid var(--accent);padding:6px 10px;border-radius:2px;white-space:pre-wrap}
+.study-new .study-more{margin-top:4px;padding:2px 2px;font:11.5px ui-monospace,monospace;color:var(--muted);background:none;border:0;white-space:normal}
 .study-new .study-muted{background:none;border-left:2px dashed var(--rule);color:var(--muted);font-style:normal}
 .study-ocr{max-height:300px;overflow:auto;border-top:1px solid var(--rule);padding-top:6px;margin-top:6px}
 .study-ocr p{margin:0;padding:2px 8px;font:11.5px ui-monospace,monospace;line-height:1.5;color:var(--muted);white-space:pre-wrap;opacity:.8}
