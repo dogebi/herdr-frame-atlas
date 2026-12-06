@@ -11,7 +11,7 @@
 let chosen;try{chosen=localStorage.getItem('herdr-atlas-theme')}catch{}
 document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 </script>
-<link rel="stylesheet" href="./styles.css?v=7">
+<link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -21,6 +21,7 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
   <a class="brand" href="./">dogebi <span>/ FIELDNOTES 02</span></a>
   <nav aria-label="주요 메뉴">
     <a href="#chapters">챕터</a>
+    <a href="#study">학습</a>
     <a href="#atlas">전체 프레임</a>
     <a href="#subs">자막 인덱스</a>
     <a href="#method">분석 방법</a>
@@ -124,10 +125,54 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
     </div>
   </section>
 
+  <section id="study" aria-labelledby="study-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">02 / STUDY</p>
+        <h2 id="study-title">한 장씩, 문장과 함께 읽기.</h2>
+      </div>
+      <p class="muted">화면과 해설을 같은 높이에 두고 한 초씩 넘깁니다. 자막 문장은 그 시점에 실제로 하던 말이고, 「새로 나타난 줄」은 직전 초에는 없던 화면 텍스트입니다. ←/→ 1초, Shift+←/→ 문장, Space 자동재생.</p>
+    </div>
+
+    <div class="study-controls">
+      <button type="button" class="pill" id="st-prev" aria-label="1초 뒤로">← 1초</button>
+      <button type="button" class="pill" id="st-play" aria-pressed="false">▶ 자동</button>
+      <button type="button" class="pill" id="st-next" aria-label="1초 앞으로">1초 →</button>
+      <span class="study-sep" aria-hidden="true"></span>
+      <button type="button" class="pill" id="st-sprev">◀ 문장</button>
+      <button type="button" class="pill" id="st-snext">문장 ▶</button>
+      <span class="study-clock"><b id="st-time">00:00</b><span id="st-ch">01 · 개요</span></span>
+      <input type="range" id="st-range" min="0" max="1268" value="0" step="1" aria-label="시점 이동">
+    </div>
+
+    <div class="study-grid">
+      <figure class="study-visual">
+        <img id="st-img" src="" alt="" width="1600" height="900" decoding="async">
+        <figcaption><span id="st-cap">원본 프레임 · 00:00</span><span class="study-links"><a id="st-watch" href="https://youtu.be/1AlbTXb8oPc" target="_blank" rel="noopener noreferrer">영상 이 시점 ↗</a><a id="st-open" href="#" target="_blank" rel="noopener noreferrer">1:1로 열기 ↗</a></span></figcaption>
+      </figure>
+      <div class="study-read">
+        <p class="study-sentence" id="st-sentence"></p>
+        <div class="study-block">
+          <h4>이 초에 새로 나타난 줄 <span id="st-newcount" class="small-label"></span></h4>
+          <div id="st-new" class="study-new"></div>
+        </div>
+        <details class="study-block" id="st-ocr-wrap">
+          <summary>화면에서 읽힌 텍스트 <span id="st-ocrcount" class="small-label"></span></summary>
+          <div id="st-ocr" class="study-ocr"></div>
+        </details>
+        <div class="study-block">
+          <h4>이 챕터가 말하는 것</h4>
+          <p id="st-point" class="study-point"></p>
+          <div id="st-do" class="study-do"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="atlas" aria-labelledby="atlas-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">02 / FRAME ATLAS</p>
+        <p class="eyebrow">03 / FRAME ATLAS</p>
         <h2 id="atlas-title">1,269개 프레임, 1초도 빠짐없이.</h2>
       </div>
       <p class="muted">0초부터 마지막 장면(20:68)까지 1초마다 한 장 — 영상의 모든 초를 덮습니다. 각 프레임에는 그 시점의 자막과 화면에서 읽힌 텍스트가 붙어 있고, 누르면 1600px 원본과 전체 텍스트가 열립니다.</p>
@@ -163,7 +208,7 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
   <section id="subs" aria-labelledby="subs-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">03 / TRANSCRIPT</p>
+        <p class="eyebrow">04 / TRANSCRIPT</p>
         <h2 id="subs-title">말한 내용도 한 줄씩 남겼습니다.</h2>
       </div>
       <p class="muted">유튜브 자동 자막 조각 680개를 문장 단위로 합쳐 <b id="stat-subs">—</b>개로 정리했습니다. 줄을 누르면 그 시점의 프레임이 열립니다. 자동 자막이라 고유명사는 틀릴 수 있습니다(예: 허더→하더).</p>
@@ -174,7 +219,7 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
   </section>
 
   <section id="method" aria-labelledby="method-title">
-    <p class="eyebrow">04 / METHOD</p>
+    <p class="eyebrow">05 / METHOD</p>
     <h2 id="method-title">어떻게 뽑았고, 무엇이 한계인지.</h2>
     <div class="method-rows">
       <div><h3>프레임</h3><p>원본(30fps)에서 1초 간격으로 풀 프레임을 뽑아 총 <b id="m-frames">1,269</b>장 — 0초부터 마지막 초까지 <b>빈 구간 0</b>입니다. 1초 사이의 30프레임은 담기지 않지만, 화면 상태(터미널 출력·페인 전환)가 유지되는 구간에서는 같은 장면이 연속으로 들어갑니다. 사이트는 <b>1600px WebP(원본 화질)</b>와 480px 썸네일을 함께 두고, 그리드는 썸네일·라이트박스는 1600px을 받아 표시합니다. 원본 해상도는 1920×1080입니다.</p></div>
@@ -228,6 +273,6 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
 
 <noscript><p class="shell">이 사이트의 프레임 탐색에는 JavaScript가 필요합니다. <a href="https://youtu.be/1AlbTXb8oPc">원본 영상 보기</a>.</p></noscript>
 <script src="./data.js?v=4"></script>
-<script src="./app.js?v=6"></script>
+<script src="./app.js?v=7"></script>
 </body>
 </html>

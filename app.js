@@ -429,9 +429,106 @@
   $('prev').addEventListener('click', () => show(chapter - 1, true));
   $('next').addEventListener('click', () => show(chapter + 1, true));
 
+
+  /* ---------- 학습 모드 ---------- */
+  let stIdx = 0, stTimer = null;
+
+  function paintStudy() {
+    const f = A.frames[stIdx];
+    const c = A.chapters[f.c];
+    const prev = stIdx > 0 ? A.frames[stIdx - 1] : null;
+    const img = $('st-img');
+    img.src = `./frames/f_${pad4(f.t)}.webp`;
+    img.setAttribute('srcset', `./frames/thumb/f_${pad4(f.t)}.webp 480w, ./frames/f_${pad4(f.t)}.webp 1600w`);
+    img.setAttribute('sizes', '(max-width:1050px) 92vw, 44vw');
+    img.alt = `${time(f.t)} 화면`;
+    $('st-open').href = `./frames/f_${pad4(f.t)}.webp`;
+    $('st-watch').href = `https://youtu.be/${A.video.id}?t=${f.t}`;
+    $('st-time').textContent = time(f.t);
+    $('st-ch').textContent = `${pad(f.c + 1)} · ${c.title}`;
+    $('st-cap').textContent = `원본 프레임 · ${time(f.t)}`;
+    $('st-sentence').textContent = f.s || '(이 시점에 자막 없음)';
+
+    const lines = f.o ? f.o.split('\n').filter(Boolean) : [];
+    const pset = new Set(prev && prev.o ? prev.o.split('\n') : []);
+    // 아이콘 오인식·기호 조각('口口口', '···')은 '새 줄'에서 걸러낸다(전체 OCR에는 그대로 남는다)
+    const useful = l => l.trim().length >= 2 && ((l.match(/[A-Za-z0-9가-힣]/g) || []).length >= 2);
+    const fresh = lines.filter(l => !pset.has(l) && useful(l));
+    $('st-newcount').textContent = fresh.length ? `${fresh.length}줄` : '변화 없음';
+    const nh = $('st-new');
+    nh.replaceChildren();
+    if (!fresh.length) {
+      const p = document.createElement('p');
+      p.className = 'study-muted';
+      p.textContent = '직전 초와 같은 화면입니다 — 정지 구간. 다음 초로 넘겨 보세요.';
+      nh.append(p);
+    } else {
+      fresh.slice(0, 14).forEach(l => {
+        const p = document.createElement('p'); p.textContent = l; nh.append(p);
+      });
+    }
+    $('st-ocrcount').textContent = `${lines.length}줄`;
+    const oh = $('st-ocr');
+    oh.replaceChildren();
+    lines.forEach(l => {
+      const p = document.createElement('p');
+      if (!pset.has(l)) p.className = 'is-new';
+      if (!useful(l)) p.className += ' is-junk';
+      p.textContent = l;
+      oh.append(p);
+    });
+    $('st-point').textContent = c.point;
+    bullets($('st-do'), c.do);
+    $('st-range').value = f.t;
+  }
+
+  function stGo(i) {
+    stIdx = Math.max(0, Math.min(A.frames.length - 1, i));
+    paintStudy();
+  }
+  function stSentence(dir) {
+    const t = A.frames[stIdx].t;
+    let k = 0;
+    A.subs.forEach((s, n) => { if (s.t <= t) k = n; });
+    const j = Math.max(0, Math.min(A.subs.length - 1, k + dir));
+    const t2 = A.subs[j].t;
+    const idx = A.frames.findIndex(f => f.t >= t2);
+    stGo(idx < 0 ? A.frames.length - 1 : idx);
+  }
+  function stStop() {
+    if (stTimer) { clearInterval(stTimer); stTimer = null; }
+    $('st-play').setAttribute('aria-pressed', 'false');
+    $('st-play').textContent = '▶ 자동';
+  }
+  $('st-prev').addEventListener('click', () => { stStop(); stGo(stIdx - 1); });
+  $('st-next').addEventListener('click', () => { stStop(); stGo(stIdx + 1); });
+  $('st-sprev').addEventListener('click', () => { stStop(); stSentence(-1); });
+  $('st-snext').addEventListener('click', () => { stStop(); stSentence(1); });
+  $('st-range').addEventListener('input', e => { stStop(); stGo(Number(e.target.value)); });
+  $('st-play').addEventListener('click', () => {
+    if (stTimer) { stStop(); return; }
+    $('st-play').setAttribute('aria-pressed', 'true');
+    $('st-play').textContent = '⏸ 정지';
+    stTimer = setInterval(() => {
+      if (stIdx >= A.frames.length - 1) { stStop(); return; }
+      stGo(stIdx + 1);
+    }, 1200);
+  });
+  addEventListener('keydown', e => {
+    if (lb.classList.contains('on')) return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    const r = document.getElementById('study').getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stStop(); e.shiftKey ? stSentence(-1) : stGo(stIdx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stStop(); e.shiftKey ? stSentence(1) : stGo(stIdx + 1); }
+    else if (e.key === ' ') { e.preventDefault(); $('st-play').click(); }
+  });
+
   /* ---------- 시작 ---------- */
   const fromUrl = Number(new URL(location.href).searchParams.get('c'));
   show(Number.isInteger(fromUrl) && fromUrl > 0 ? fromUrl - 1 : 0, false);
+  paintStudy();
   applyFilter();
   renderSubs();
 })();

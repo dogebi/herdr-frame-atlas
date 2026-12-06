@@ -217,3 +217,32 @@ footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;paddin
 .pipe li[aria-current=true] button em{opacity:1;color:var(--accent)}
 #step-pos{font-family:ui-monospace,monospace}
 .pair[hidden],img[hidden]{display:none}
+
+
+/* ---------- 학습 모드 (화면 + 해설 한 화면) ---------- */
+.study-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 22px;padding:10px 12px;border:1px solid var(--rule);background:var(--card);border-radius:3px;position:sticky;top:58px;z-index:25;backdrop-filter:blur(6px)}
+.study-sep{width:1px;height:16px;background:var(--rule)}
+.study-clock{display:flex;align-items:baseline;gap:10px;margin-left:auto;white-space:nowrap}
+.study-clock b{font:13px ui-monospace,monospace;letter-spacing:.06em}
+.study-clock span{font-size:11px;color:var(--muted)}
+#st-range{flex:1 1 240px;min-width:150px;accent-color:var(--accent);height:18px}
+.study-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(20px,3vw,44px);align-items:start}
+.study-visual{position:sticky;top:132px;margin:0}
+.study-visual img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--screen);border-radius:2px}
+.study-visual figcaption{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;font:11px ui-monospace,monospace;color:var(--muted)}
+.study-read{display:flex;flex-direction:column;gap:20px}
+.study-sentence{margin:0;font-family:Georgia,"Batang",serif;font-size:clamp(17px,1.4vw,21px);line-height:1.72;border-left:3px solid var(--accent);padding-left:14px;min-height:3.2em}
+.study-block>h4,.study-block>summary{font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 9px;display:block}
+.study-block>summary{cursor:pointer;display:flex;align-items:center;gap:7px}
+.study-block>summary::before{content:"▸";color:var(--accent);font-size:10px}
+.study-block[open]>summary::before{content:"▾"}
+.study-new p{margin:0 0 6px;font:12.5px ui-monospace,monospace;line-height:1.5;background:color-mix(in srgb,var(--accent) 13%,transparent);border-left:2px solid var(--accent);padding:6px 10px;border-radius:2px;white-space:pre-wrap}
+.study-new .study-muted{background:none;border-left:2px dashed var(--rule);color:var(--muted);font-style:normal}
+.study-ocr{max-height:300px;overflow:auto;border-top:1px solid var(--rule);padding-top:6px;margin-top:6px}
+.study-ocr p{margin:0;padding:2px 8px;font:11.5px ui-monospace,monospace;line-height:1.5;color:var(--muted);white-space:pre-wrap;opacity:.8}
+.study-ocr p.is-new{color:var(--ink);opacity:1;background:color-mix(in srgb,var(--accent) 10%,transparent);box-shadow:inset 2px 0 0 var(--accent)}
+.study-ocr p.is-junk{opacity:.3;text-decoration:line-through}
+.study-links{display:flex;gap:12px;flex-wrap:wrap}
+.study-point{margin:0 0 8px;font-size:14.5px}
+.study-do ul{margin:0;padding-left:17px;font-size:13.5px;color:var(--muted);line-height:1.65}
+@media(max-width:1050px){.study-grid{grid-template-columns:1fr}.study-visual{position:static}.study-controls{position:static}}
