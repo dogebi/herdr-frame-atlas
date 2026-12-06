@@ -101,7 +101,7 @@ def wrap(body, title, desc):
 
 
 def make(no, title, sub, body, label):
-    parts.append(wrap(frame_bg() + header(no, title, sub) + body + footer(label),
+    parts.append(wrap(frame_bg() + header(no, title, sub) + body,
                       f"{no}장 SVG 도해 · {title}", label))
 
 
@@ -213,7 +213,7 @@ make(5, "AI가 다른 에이전트를 부른다", "메타프롬프팅까지 자�
 body = []
 labels = [("컨셉 1", "Opus 5.5", WARM), ("컨셉 2", "Codex", ACCENT), ("컨셉 3", "Opus 5.5", COOL)]
 for i, (lab, model, col) in enumerate(labels):
-    body.append(block(52 + i * 372, 180, 340, 380, lab, [
+    body.append(block(52 + i * 372, 180, 340, 300, lab, [
         ("muted", model),
         ("gap", 8),
         ("bar", .9), ("bar", .66),
@@ -221,8 +221,8 @@ for i, (lab, model, col) in enumerate(labels):
         ("muted", "독립 워크트리에서 작업"),
         ("bar", .74),
     ], col, sub="동시 실행"))
-body.append(T(52, 604, "\"오퍼스 5.5 세 개를 만들어서 각 컨셉을 동시에 작업해 줘\"", 19, TEXT, font=SANS))
-body.append(T(52, 632, "모델·추론 강도를 다르게 섞고, 마음에 드는 결과만 머지한다.", 15, MUTED, font=SANS))
+body.append(T(52, 552, "\"오퍼스 5.5 세 개를 만들어서 각 컨셉을 동시에 작업해 줘\"", 19, TEXT, font=SANS))
+body.append(T(52, 584, "모델·추론 강도를 다르게 섞고, 마음에 드는 결과만 머지한다.", 15, MUTED, font=SANS))
 make(6, "같은 요청을 세 모델에", "병렬 실행 · 결과 비교 · 선택 머지", "".join(body), "SVG 도해 · 재구성")
 
 # 07 ---------------------------------------------------------------- 원격 등록
@@ -255,7 +255,7 @@ body = []
 for i, (tag, host, col) in enumerate([("LOCAL", "this mac", ACCENT),
                                      ("REMOTE", "Company Mac", COOL),
                                      ("REMOTE", "Company Mac", COOL)]):
-    body.append(block(52 + i * 372, 180, 340, 330, tag, [
+    body.append(block(52 + i * 372, 180, 340, 300, tag, [
         ("muted", host),
         ("gap", 8),
         ("cmd", "herdr agent start race-" + ["gravity", "downhill", "neon"][i]),
@@ -263,13 +263,13 @@ for i, (tag, host, col) in enumerate([("LOCAL", "this mac", ACCENT),
         ("gap", 10),
         ("bar", .8), ("bar", .52),
     ], col, sub=f"패널 {i + 1}"))
-body.append(T(52, 560, "\"하나는 로컬, 두 개는 Company Mac에서 실행해서 3가지 컨셉 구현해 줘\"", 19, TEXT, font=SANS))
-body.append(T(52, 592, "한 탭 안에서 로컬 1 + 원격 2가 동시에 — 데이터·CPU·GPU는 각 머신에서.", 15, MUTED, font=SANS))
+body.append(T(52, 548, "\"하나는 로컬, 두 개는 Company Mac에서 실행해서 3가지 컨셉 구현해 줘\"", 19, TEXT, font=SANS))
+body.append(T(52, 580, "한 탭 안에서 로컬 1 + 원격 2가 동시에 — 데이터·CPU·GPU는 각 머신에서.", 15, MUTED, font=SANS))
 make(8, "로컬 1 + 원격 2", "한 탭에서 로컬과 원격을 함께", "".join(body), "SVG 도해 · 재구성")
 
 # 09 ---------------------------------------------------------------- tailscale
 body = [
-    block(52, 180, 470, 340, "Tailnet", [
+    block(52, 180, 470, 270, "Tailnet", [
         ("muted", "3 devices"),
         ("gap", 8),
         ("muted", "● jihoi-macbook-pro 100.74.177.36"),
@@ -278,13 +278,13 @@ body = [
         ("gap", 10),
         ("muted", "연결은 필요할 때만 켠다"),
     ], ACCENT, sub="무료 티어"),
-    block(550, 180, 598, 340, "어디서든 herdr", [
+    block(550, 180, 598, 270, "어디서든 herdr", [
         ("cmd", "herdr"),
         ("muted", "→ Company Mac의 에이전트가 같은 목록에 보인다"),
         ("gap", 8),
         ("bar", .9), ("bar", .68), ("bar", .44),
     ], COOL, sub="카페 · 회사"),
-    T(52, 590, "VPN으로 같은 네트워크처럼 묶으면 원격 머신이 로컬처럼 붙는다.", 18, TEXT),
+    T(52, 520, "VPN으로 같은 네트워크처럼 묶으면 원격 머신이 로컬처럼 붙는다.", 18, TEXT),
 ]
 make(9, "Tailscale로 외부 연결", "다른 와이파이에서도 같은 동네로", "".join(body), "SVG 도해 · 재구성")
 
