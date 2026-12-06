@@ -11,6 +11,7 @@
   let chapter = 0;
   let list = A.frames.slice();      // 현재 필터 결과
   let lbIndex = -1;
+  let view = 'frame';               // 'frame' = 원본 픽셀, 'svg' = 벡터 도해
 
   /* ---------- 테마 · 밀도 ---------- */
   const themeBtn = $('theme');
@@ -112,12 +113,19 @@
   function show(i, scroll) {
     chapter = Math.max(0, Math.min(A.chapters.length - 1, i));
     const c = A.chapters[chapter];
-    $('key-image').src = `./key/key-${pad(chapter + 1)}.webp`;
-    $('key-open').href = `./key/key-${pad(chapter + 1)}.webp`;
-    $('key-image').alt = `${time(c.start)} 대표 프레임 · ${c.title}`;
-    $('key-label').textContent = `FRAME ${pad(chapter + 1)}`;
-    $('key-time').textContent = time(c.start);
-    $('key-source').textContent = `원본 프레임 · ${time(c.start)}`;
+    const frameSrc = `./key/key-${pad(chapter + 1)}.webp`;
+    const svgSrc = `./svg/ch${pad(chapter + 1)}.svg`;
+    const src = view === 'svg' ? svgSrc : frameSrc;
+    $('key-image').src = src;
+    $('key-open').href = src;
+    $('key-image').alt = view === 'svg'
+      ? `SVG 도해 · ${c.title}`
+      : `${time(c.start)} 대표 프레임 · ${c.title}`;
+    $('key-label').textContent = `${view === 'svg' ? 'SVG' : 'FRAME'} ${pad(chapter + 1)}`;
+    $('key-time').textContent = view === 'svg' ? 'vector' : time(c.start);
+    $('key-source').textContent = view === 'svg'
+      ? `SVG 도해 · 재구성 (${time(c.start)} 화면 구조)`
+      : `원본 프레임 · ${time(c.start)}`;
     $('key-count').textContent = `${pad(chapter + 1)} / ${pad(A.chapters.length)}`;
     $('scene-range').textContent = `${time(c.start)} — ${time(c.end)}`;
     $('scene-title').textContent = c.title;
@@ -138,8 +146,12 @@
     A.frames.filter(f => f.c === chapter).forEach(f => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'cell';
-      const img = document.createElement('img'); img.loading = 'lazy'; img.src = `./frames/f_${pad4(f.t)}.webp`;
-      img.alt = `${time(f.t)} 프레임`; img.width = 1024; img.height = 576;
+      const img = document.createElement('img');
+      img.loading = 'lazy'; img.decoding = 'async';
+      img.src = `./frames/thumb/f_${pad4(f.t)}.webp`;
+      img.srcset = `./frames/thumb/f_${pad4(f.t)}.webp 480w, ./frames/f_${pad4(f.t)}.webp 1600w`;
+      img.sizes = '(max-width:760px) 32vw, 120px';
+      img.alt = `${time(f.t)} 프레임`; img.width = 480; img.height = 270;
       const sp = document.createElement('span'); sp.textContent = time(f.t);
       b.append(img, sp);
       b.addEventListener('click', () => openLightbox(A.frames.indexOf(f)));
@@ -162,6 +174,8 @@
     lbIndex = idx;
     const f = list[idx];
     $('lb-img').src = `./frames/f_${pad4(f.t)}.webp`;
+    $('lb-img').setAttribute('srcset', `./frames/thumb/f_${pad4(f.t)}.webp 480w, ./frames/f_${pad4(f.t)}.webp 1600w`);
+    $('lb-img').setAttribute('sizes', '(max-width:1050px) 92vw, min(900px, 62vw)');
     $('lb-img').alt = `${time(f.t)} 프레임`;
     $('lb-time').textContent = time(f.t);
     $('lb-ch').textContent = `${pad(f.c + 1)} · ${A.chapters[f.c].title}`;
@@ -232,8 +246,11 @@
       b.type = 'button'; b.className = 'cell'; b.title = `${time(f.t)} · ${f.s || ''}`;
       b.addEventListener('click', () => openLightbox(i));
       const img = document.createElement('img');
-      img.loading = 'lazy'; img.decoding = 'async'; img.width = 1024; img.height = 576;
-      img.src = `./frames/f_${pad4(f.t)}.webp`; img.alt = `${time(f.t)} 프레임`;
+      img.loading = 'lazy'; img.decoding = 'async'; img.width = 480; img.height = 270;
+      img.src = `./frames/thumb/f_${pad4(f.t)}.webp`;
+      img.srcset = `./frames/thumb/f_${pad4(f.t)}.webp 480w, ./frames/f_${pad4(f.t)}.webp 1600w`;
+      img.sizes = '(max-width:760px) 46vw, 320px';
+      img.alt = `${time(f.t)} 프레임`;
       const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = time(f.t);
       const cap = document.createElement('span'); cap.className = 'cap';
       highlight(cap, f.s || '', q);
@@ -292,6 +309,14 @@
   }
   $('sq').addEventListener('input', renderSubs);
 
+  document.querySelectorAll('.view-toggle [data-view]').forEach(b => {
+    b.addEventListener('click', () => {
+      view = b.dataset.view;
+      document.querySelectorAll('.view-toggle [data-view]').forEach(x =>
+        x.setAttribute('aria-pressed', String(x.dataset.view === view)));
+      show(chapter, false);
+    });
+  });
   $('strip-jump').addEventListener('click', () => { $('ch').value = String(chapter); applyFilter(); });
   $('prev').addEventListener('click', () => show(chapter - 1, true));
   $('next').addEventListener('click', () => show(chapter + 1, true));

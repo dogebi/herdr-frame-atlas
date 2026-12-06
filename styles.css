@@ -80,6 +80,8 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88
 .frame-top{display:flex;justify-content:space-between;padding:8px 14px;font:11px ui-monospace,monospace;letter-spacing:.06em;color:var(--muted)}
 .frame-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--screen)}
 .frame-figure figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:9px 14px;font-size:11px;color:var(--muted)}
+.view-toggle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.view-toggle .small-label{margin-left:auto}
 .scene-actions{display:flex;align-items:center;gap:10px;margin:14px 0 20px;flex-wrap:wrap}
 .scene-actions>span{font:12px ui-monospace,monospace}
 .source-link{font-size:13px;margin-left:auto;text-decoration:none}
