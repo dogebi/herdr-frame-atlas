@@ -112,28 +112,102 @@
     items.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
     host.replaceChildren(ul);
   }
-  function show(i, scroll) {
-    chapter = Math.max(0, Math.min(A.chapters.length - 1, i));
+  /* ---------- 단계 플레이어 · 나란히 비교 (kmeans-kv-cache 방식) ---------- */
+  let stepIdx = -1, stepTimer = null, override = null;
+
+  function nearestFrame(t) {
+    let best = A.frames[0];
+    for (const f of A.frames) {
+      if (Math.abs(f.t - t) < Math.abs(best.t - t)) best = f;
+      if (f.t > t) break;
+    }
+    return best;
+  }
+  function stepTimes(c) {
+    const n = c.steps.length, span = Math.max(1, c.end - c.start);
+    return c.steps.map((_, k) => Math.round(c.start + span * (k + 0.5) / n));
+  }
+  function stopSteps() {
+    if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+    const b = $('step-play');
+    if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = '단계 재생'; }
+  }
+  function paintPipe() {
     const c = A.chapters[chapter];
-    const frameSrc = `./key/key-${pad(chapter + 1)}.webp`;
+    document.querySelectorAll('#scene-steps .pipe li').forEach((li, k) => {
+      if (k === stepIdx) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current');
+    });
+    const pos = $('step-pos');
+    if (!pos) return;
+    if (stepIdx < 0) { pos.hidden = true; pos.textContent = ''; }
+    else { pos.hidden = false; pos.textContent = `${stepIdx + 1} / ${c.steps.length} 단계 · ${time(override)}`; }
+  }
+  function renderPipe(c) {
+    const times = stepTimes(c);
+    const ol = document.createElement('ol');
+    ol.className = 'pipe';
+    c.steps.forEach((text, k) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      const n = document.createElement('span'); n.className = 'num'; n.textContent = k + 1;
+      const tx = document.createElement('span'); tx.textContent = text;
+      const tm = document.createElement('em'); tm.textContent = time(times[k]);
+      b.append(n, tx, tm);
+      b.addEventListener('click', () => gotoStep(k));
+      li.append(b);
+      ol.append(li);
+    });
+    $('scene-steps').replaceChildren(ol);
+    paintPipe();
+  }
+  function gotoStep(k, keepTimer) {
+    if (!keepTimer) stopSteps();
+    const c = A.chapters[chapter];
+    if (k < 0 || k >= c.steps.length) { stepIdx = -1; override = null; }
+    else { stepIdx = k; override = stepTimes(c)[k]; }
+    paintVisual(); paintPipe();
+  }
+  function paintVisual() {
+    const c = A.chapters[chapter];
     const svgSrc = `./svg/ch${pad(chapter + 1)}.svg`;
-    const src = view === 'svg' ? svgSrc : frameSrc;
-    $('key-image').src = src;
-    $('key-open').href = src;
-    $('key-image').alt = view === 'svg'
-      ? `SVG 도해 · ${c.title}`
-      : `${time(c.start)} 대표 프레임 · ${c.title}`;
-    $('key-label').textContent = `${view === 'svg' ? 'SVG' : 'FRAME'} ${pad(chapter + 1)}`;
-    $('key-time').textContent = view === 'svg' ? 'vector' : time(c.start);
+    const f = override != null ? nearestFrame(override) : null;
+    const frameSrc = f ? `./frames/f_${pad4(f.t)}.webp` : `./key/key-${pad(chapter + 1)}.webp`;
+    const ft = f ? f.t : c.start;
+    const pair = $('key-pair'), single = $('key-image');
+    $('pair-svg').src = svgSrc;
+    $('pair-frame').src = frameSrc;
+    $('pair-frame-cap').textContent = `원본 프레임 · ${time(ft)}`;
+    pair.hidden = view !== 'pair';
+    single.hidden = view === 'pair';
+    if (view === 'pair') {
+      $('key-open').href = frameSrc;
+    } else {
+      const src = view === 'svg' ? svgSrc : frameSrc;
+      single.src = src;
+      $('key-open').href = src;
+      single.alt = view === 'svg' ? `SVG 도해 · ${c.title}` : `${time(ft)} 프레임 · ${c.title}`;
+    }
+    $('key-label').textContent = view === 'pair' ? `PAIR ${pad(chapter + 1)}`
+      : `${view === 'svg' ? 'SVG' : (stepIdx >= 0 ? `STEP ${stepIdx + 1}` : 'FRAME')} ${pad(chapter + 1)}`;
+    $('key-time').textContent = view === 'svg' ? 'vector' : time(ft);
     $('key-source').textContent = view === 'svg'
       ? `SVG 도해 · 재구성 (${time(c.start)} 화면 구조)`
-      : `원본 프레임 · ${time(c.start)}`;
+      : view === 'pair'
+        ? `위 원본 화면 · 아래 벡터 도해${stepIdx >= 0 ? ` · 단계 ${stepIdx + 1}` : ''}`
+        : stepIdx >= 0 ? `원본 프레임 · ${time(ft)} (단계 ${stepIdx + 1})` : `원본 프레임 · ${time(ft)}`;
+  }
+  function show(i, scroll) {
+    chapter = Math.max(0, Math.min(A.chapters.length - 1, i));
+    stopSteps(); stepIdx = -1; override = null;
+    const c = A.chapters[chapter];
+    paintVisual();
     $('key-count').textContent = `${pad(chapter + 1)} / ${pad(A.chapters.length)}`;
     $('scene-range').textContent = `${time(c.start)} — ${time(c.end)}`;
     $('scene-title').textContent = c.title;
     $('scene-point').textContent = c.point;
     bullets($('scene-screen'), c.screen);
-    bullets($('scene-steps'), c.steps);
+    renderPipe(c);
     bullets($('scene-do'), c.do);
     $('watch').href = `https://youtu.be/${A.video.id}?t=${Math.floor(c.start)}`;
     $('prev').disabled = chapter === 0;
@@ -317,10 +391,22 @@
       view = b.dataset.view;
       document.querySelectorAll('.view-toggle [data-view]').forEach(x =>
         x.setAttribute('aria-pressed', String(x.dataset.view === view)));
-      show(chapter, false);
+      paintVisual();
     });
   });
   $('strip-jump').addEventListener('click', () => { $('ch').value = String(chapter); applyFilter(); });
+  $('step-play').addEventListener('click', () => {
+    const c = A.chapters[chapter];
+    if (stepTimer) { stopSteps(); return; }
+    stepIdx = stepIdx < 0 ? 0 : stepIdx;
+    gotoStep(stepIdx);
+    const b = $('step-play');
+    b.setAttribute('aria-pressed', 'true'); b.textContent = '일시정지';
+    stepTimer = setInterval(() => {
+      if (stepIdx >= c.steps.length - 1) { stopSteps(); return; }
+      gotoStep(stepIdx + 1, true);
+    }, 2200);
+  });
   $('prev').addEventListener('click', () => show(chapter - 1, true));
   $('next').addEventListener('click', () => show(chapter + 1, true));
 

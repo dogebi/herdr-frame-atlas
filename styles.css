@@ -75,7 +75,7 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88
 
 /* chapter explorer */
 .explore{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4vw,60px);align-items:start}
-.visual-column{position:sticky;top:72px}
+.visual-column{position:static} /* 콘텐츠가 뷰포트보다 길어져 sticky면 하단(단계 목록)이 잘린다 */
 .frame-figure{margin:0;border:1px solid var(--rule);background:var(--card);border-radius:3px;overflow:hidden}
 .frame-top{display:flex;justify-content:space-between;padding:8px 14px;font:11px ui-monospace,monospace;letter-spacing:.06em;color:var(--muted)}
 .frame-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--screen)}
@@ -193,3 +193,24 @@ footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;paddin
   .chapter-tools{grid-template-columns:1fr 110px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+
+/* ---------- 나란히 비교 (원본 × 벡터 도해) ---------- */
+.pair{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule)}
+.pair figure{margin:0;background:var(--card)}
+.pair img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--screen)}
+.pair figcaption{padding:7px 12px;font-size:10.5px;letter-spacing:.02em;color:var(--muted);border-top:1px solid var(--rule)}
+.pair figcaption:first-letter{color:var(--accent)}
+@media(min-width:1500px){.pair{grid-template-columns:1fr 1fr}}
+
+/* ---------- 단계 파이프 (재생 · 클릭 이동) ---------- */
+.pipe{list-style:none;margin:2px 0 0;padding:0;counter-reset:step;display:flex;flex-direction:column;gap:3px}
+.pipe li button{display:grid;grid-template-columns:24px 1fr auto;align-items:baseline;gap:10px;width:100%;text-align:left;background:none;border:0;border-left:2px solid var(--rule);padding:5px 0 5px 11px;font-size:14px;line-height:1.55;color:var(--muted);transition:border-color .16s,color .16s,background .16s}
+.pipe li button:hover{border-left-color:var(--accent);color:var(--ink)}
+.pipe li button .num{font:11px ui-monospace,monospace;letter-spacing:.06em;color:var(--accent);opacity:.75}
+.pipe li button em{font:11px ui-monospace,monospace;font-style:normal;color:var(--muted);opacity:.7;white-space:nowrap}
+.pipe li[aria-current=true] button{border-left-color:var(--accent);border-left-width:3px;color:var(--ink);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.pipe li[aria-current=true] button .num{opacity:1}
+.pipe li[aria-current=true] button em{opacity:1;color:var(--accent)}
+#step-pos{font-family:ui-monospace,monospace}
+.pair[hidden],img[hidden]{display:none}

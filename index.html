@@ -11,7 +11,7 @@
 let chosen;try{chosen=localStorage.getItem('herdr-atlas-theme')}catch{}
 document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 </script>
-<link rel="stylesheet" href="./styles.css?v=4">
+<link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -58,17 +58,28 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
         <p class="eyebrow">01 / CHAPTERS</p>
         <h2 id="chapters-title">화면이 바뀌는 지점에서 끊었습니다.</h2>
       </div>
-      <p class="muted">공개 챕터 9개를 기준으로 묶고, 각 챕터 안에서 실제로 무엇을 클릭하고 입력하는지 화면 기록으로 정리했습니다. 대표 프레임은 원본 그대로이며 합성하지 않았습니다.</p>
+      <p class="muted">공개 챕터 9개를 기준으로 묶고, 각 챕터 안에서 실제로 무엇을 클릭하고 입력하는지 화면 기록으로 정리했습니다. 아래 <b>단계 재생</b>을 누르면 그 챕터의 동작을 한 단계씩 따라가며 해당 시점의 실제 프레임을 보여주고, <b>나란히 비교</b>는 원본 화면과 벡터 도해를 좌우로 놓습니다. 대표 프레임은 원본 그대로이며 합성하지 않았습니다.</p>
     </div>
     <div class="explore">
       <div class="visual-column">
         <div class="view-toggle" role="group" aria-label="챕터 그림 보기 방식">
           <button type="button" class="pill" data-view="frame" aria-pressed="true">원본 프레임</button>
           <button type="button" class="pill" data-view="svg" aria-pressed="false">SVG 도해</button>
-          <span class="small-label">원본 화면 픽셀 / 벡터 재구성</span>
+          <button type="button" class="pill" data-view="pair" aria-pressed="false">나란히 비교</button>
+          <span class="small-label">원본 화면 픽셀 / 벡터 재구성 / 좌우 대조</span>
         </div>
         <figure class="frame-figure">
           <div class="frame-top"><span id="key-label">FRAME 01</span><span id="key-time">00:00</span></div>
+          <div class="pair" id="key-pair" hidden>
+            <figure>
+              <img id="pair-frame" src="./key/key-01.webp" width="1600" height="900" alt="원본 프레임" loading="lazy">
+              <figcaption id="pair-frame-cap">원본 프레임 · 00:00</figcaption>
+            </figure>
+            <figure>
+              <img id="pair-svg" src="./svg/ch01.svg" width="1200" height="675" alt="벡터 도해" loading="lazy">
+              <figcaption>벡터 도해 · 재구성</figcaption>
+            </figure>
+          </div>
           <img id="key-image" src="./key/key-01.webp" width="1600" height="900" alt="챕터 대표 프레임">
           <figcaption><span id="key-source">원본 프레임</span><a id="key-open" href="./key/key-01.webp" target="_blank" rel="noopener noreferrer">원본 크기로 보기 ↗</a></figcaption>
         </figure>
@@ -76,6 +87,8 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
           <button type="button" class="pill" id="prev" aria-label="이전 챕터">←</button>
           <span id="key-count">01 / 09</span>
           <button type="button" class="pill" id="next" aria-label="다음 챕터">→</button>
+          <button type="button" class="pill" id="step-play" aria-pressed="false">단계 재생</button>
+          <span id="step-pos" class="small-label" hidden></span>
           <a id="watch" class="source-link" href="https://youtu.be/1AlbTXb8oPc" target="_blank" rel="noopener noreferrer">원본에서 이 시점 보기 ↗</a>
         </div>
         <article aria-labelledby="scene-title">
@@ -214,6 +227,6 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
 
 <noscript><p class="shell">이 사이트의 프레임 탐색에는 JavaScript가 필요합니다. <a href="https://youtu.be/1AlbTXb8oPc">원본 영상 보기</a>.</p></noscript>
 <script src="./data.js?v=4"></script>
-<script src="./app.js?v=4"></script>
+<script src="./app.js?v=5"></script>
 </body>
 </html>
