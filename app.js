@@ -44,12 +44,14 @@
   }, { passive: true });
 
   /* ---------- 히어로 통계 ---------- */
-  $('stat-frames').textContent = A.frames.length;
+  $('stat-frames').textContent = A.frames.length.toLocaleString();
   const ocrLines = A.frames.reduce((n, f) => n + (f.o ? f.o.split('\n').length : 0), 0);
   const statLines = $('stat-lines');
   statLines.textContent = ocrLines.toLocaleString();
-  $('m-frames').textContent = A.frames.length;
+  $('m-frames').textContent = A.frames.length.toLocaleString();
   $('m-lines').textContent = ocrLines.toLocaleString();
+  const statSubs = $('stat-subs');
+  if (statSubs) statSubs.textContent = A.subs.length.toLocaleString();
 
   /* ---------- 히어로 지도 ---------- */
   (function map() {
@@ -178,7 +180,8 @@
     $('lb-img').setAttribute('sizes', '(max-width:1050px) 92vw, min(900px, 62vw)');
     $('lb-img').alt = `${time(f.t)} 프레임`;
     $('lb-time').textContent = time(f.t);
-    $('lb-ch').textContent = `${pad(f.c + 1)} · ${A.chapters[f.c].title}`;
+    const nLines = f.o ? f.o.split('\n').length : 0;
+    $('lb-ch').textContent = `${pad(f.c + 1)} · ${A.chapters[f.c].title} · OCR ${nLines}줄`;
     $('lb-watch').href = `https://youtu.be/${A.video.id}?t=${f.t}`;
     $('lb-sub').textContent = f.s || '(이 시점에 자막 없음)';
     const host = $('lb-ocr');
@@ -270,7 +273,7 @@
       const tdC = document.createElement('td'); tdC.textContent = pad(f.c + 1);
       const tdS = document.createElement('td'); highlight(tdS, f.s || '', q);
       const tdO = document.createElement('td'); tdO.className = 'txt';
-      highlight(tdO, (f.o || '').split('\n').slice(0, 6).join(' / '), q);
+      highlight(tdO, (f.o || '').split('\n').slice(0, 14).join(' / '), q);
       tr.append(tdT, tdC, tdS, tdO); frag.append(tr);
     });
     $('table-body').replaceChildren(frag);

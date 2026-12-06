@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- 허더(Herdr) 오케스트레이션 튜토리얼 영상을 2초 간격 전 프레임 + 화면 OCR 텍스트로 다시 읽는 독립 분석 사이트 -->
+<!-- 허더(Herdr) 오케스트레이션 튜토리얼 영상을 1초 간격 전 프레임 + 화면 OCR 텍스트로 다시 읽는 독립 분석 사이트 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>터미널 하나로 에이전트를 굴리는 법 · 허더 프레임 아틀라스 · dogebi</title>
-<meta name="description" content="코드팩토리의 허더(Herdr) 오케스트레이션 영상 21분을 2초 간격 635개 프레임으로 나누고, 각 프레임의 자막과 화면 OCR 텍스트를 함께 정리한 프레임 아틀라스입니다.">
+<meta name="description" content="코드팩토리의 허더(Herdr) 오케스트레이션 영상 21분을 1초 간격 1,269개 프레임으로 나누고, 각 프레임의 자막과 화면 OCR 텍스트를 함께 정리한 프레임 아틀라스입니다.">
 <script>
 // 저장된 테마를 첫 페인트 전에 적용한다.
 let chosen;try{chosen=localStorage.getItem('herdr-atlas-theme')}catch{}
@@ -36,11 +36,11 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
     <div>
       <p class="eyebrow">VIDEO ATLAS / AGENT ORCHESTRATION</p>
       <h1 id="hero-title">터미널 하나로,<br>에이전트 아홉 개를<br><em>한 화면에서.</em></h1>
-      <p class="lead">코드팩토리의 허더(Herdr) 워크플로 영상 21분을 2초 간격 635개 프레임으로 끊고, 프레임마다 자막과 화면에서 읽힌 텍스트를 붙였습니다. 설치부터 원격 머신 등록까지, 화면이 바뀌는 순간을 빠짐없이 따라갑니다.</p>
+      <p class="lead">코드팩토리의 허더(Herdr) 워크플로 영상 21분을 1초 간격 1,269개 프레임으로 끊었습니다. 0초부터 마지막 초까지 한 초도 건너뛰지 않고, 프레임마다 자막과 화면에서 읽힌 텍스트를 붙였습니다. 설치부터 원격 머신 등록까지 화면이 바뀌는 순간을 빠짐없이 따라갑니다.</p>
       <a class="primary" href="#chapters">첫 챕터부터 읽기 ↘</a>
       <div class="stats">
         <div><b>21:09</b><span>원본 영상 길이</span></div>
-        <div><b id="stat-frames">635</b><span>2초 간격 프레임</span></div>
+        <div><b id="stat-frames">1,269</b><span>1초 간격 프레임</span></div>
         <div><b>9</b><span>공개 챕터</span></div>
         <div><b id="stat-lines">—</b><span>화면에서 읽힌 텍스트 줄</span></div>
       </div>
@@ -115,9 +115,9 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
     <div class="section-heading">
       <div>
         <p class="eyebrow">02 / FRAME ATLAS</p>
-        <h2 id="atlas-title">635개 프레임, 전부 남겨두었습니다.</h2>
+        <h2 id="atlas-title">1,269개 프레임, 1초도 빠짐없이.</h2>
       </div>
-      <p class="muted">0초부터 마지막 장면까지 2초마다 한 장. 각 프레임에는 그 시점의 자막과 화면에서 읽힌 텍스트가 붙어 있습니다. 프레임을 누르면 원본 크기와 전체 텍스트가 열립니다.</p>
+      <p class="muted">0초부터 마지막 장면(20:68)까지 1초마다 한 장 — 영상의 모든 초를 덮습니다. 각 프레임에는 그 시점의 자막과 화면에서 읽힌 텍스트가 붙어 있고, 누르면 1600px 원본과 전체 텍스트가 열립니다.</p>
     </div>
     <div class="atlas-tools">
       <label>전체 검색 (자막·화면 텍스트)
@@ -153,7 +153,7 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
         <p class="eyebrow">03 / TRANSCRIPT</p>
         <h2 id="subs-title">말한 내용도 한 줄씩 남겼습니다.</h2>
       </div>
-      <p class="muted">한국어 자동 자막 680줄을 시간 순서대로 정리했습니다. 줄을 누르면 그 시점의 프레임이 열립니다. 자동 자막이라 고유명사는 틀릴 수 있습니다(예: 허더→하더, 코드팩토리→코덱스).</p>
+      <p class="muted">유튜브 자동 자막 조각 680개를 문장 단위로 합쳐 <b id="stat-subs">—</b>개로 정리했습니다. 줄을 누르면 그 시점의 프레임이 열립니다. 자동 자막이라 고유명사는 틀릴 수 있습니다(예: 허더→하더).</p>
     </div>
     <label class="small-label" for="sq" style="display:block;margin-bottom:8px">자막 검색</label>
     <input type="search" id="sq" autocomplete="off" placeholder="오케스트레이션, 워크트리, 텔넷…" style="max-width:420px;margin-bottom:12px">
@@ -164,11 +164,11 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
     <p class="eyebrow">04 / METHOD</p>
     <h2 id="method-title">어떻게 뽑았고, 무엇이 한계인지.</h2>
     <div class="method-rows">
-      <div><h3>프레임</h3><p>원본을 30fps로 받아 1초 간격으로 풀 프레임을 만든 뒤, 0·2·4…초의 짝수 초만 남겼습니다. 총 <b id="m-frames">635</b>장이며, 화면에 자막이 바뀌는 중간 순간은 그 사이 초에 존재합니다. 사이트는 <b>1600px WebP(원본 화질)</b>와 480px 썸네일을 함께 두고, 그리드는 썸네일·라이트박스는 1600px을 받아 표시합니다. 원본 해상도는 1920×1080입니다.</p></div>
+      <div><h3>프레임</h3><p>원본(30fps)에서 1초 간격으로 풀 프레임을 뽑아 총 <b id="m-frames">1,269</b>장 — 0초부터 마지막 초까지 <b>빈 구간 0</b>입니다. 1초 사이의 30프레임은 담기지 않지만, 화면 상태(터미널 출력·페인 전환)가 유지되는 구간에서는 같은 장면이 연속으로 들어갑니다. 사이트는 <b>1600px WebP(원본 화질)</b>와 480px 썸네일을 함께 두고, 그리드는 썸네일·라이트박스는 1600px을 받아 표시합니다. 원본 해상도는 1920×1080입니다.</p></div>
       <div><h3>SVG 도해</h3><p>챕터 대표 그림은 <b>실제 SVG 벡터 도해</b>로도 볼 수 있습니다. 원본 픽셀을 흉내 낸 것이 아니라, 그 장면에서 확인한 창 구조·페인 배치·명령·머신 이름만 다시 그린 독립 도해이며 무한히 확대해도 깨지지 않습니다. 화면 그대로의 증거는 같은 자리의 '원본 프레임'입니다.</p></div>
       <div><h3>화면 텍스트</h3><p>프레임마다 OCR(rapidocr, 영어 모델)을 돌려 좌표와 함께 줄 단위로 저장했습니다. 읽힌 줄 수는 <b id="m-lines">—</b>줄입니다. 하단에 구워진 한국어 자막은 OCR 대신 유튜브 자동 자막을 기준으로 삼았습니다(같은 문장을 두 번 옮기지 않기 위해).</p></div>
       <div><h3>못 읽는 것</h3><p>작은 글씨, 흐릿한 스크롤, 한글 UI 조각은 OCR이 놓칩니다. 오른쪽 아래 얼굴 카메라는 화면 텍스트가 아니므로 분석 대상에서 뺐습니다. OCR 결과는 검색을 돕는 색인이고, 원본 화면의 완전한 전사가 아닙니다.</p></div>
-      <div><h3>영상 구성 분석</h3><p>레아(rea-video)로 장면 경계를 검출해 <b>207개 샷</b>을 얻었고(2초 샘플 프레임보다 훨씬 촘촘합니다), 자막 영역·오디오를 분리한 뒤 사람이 대표 프레임을 눈으로 확인했습니다. 이 영상은 편집된 강의 화면 녹화입니다: 터미널 TUI 전체 화면 + 우하단 얼굴 카메라 + 하단 자막 바가 기본이고, 일부 구간에만 카드가 드래그되는 편집 오버레이(모션 그래픽)가 얹힙니다.</p></div>
+      <div><h3>영상 구성 분석</h3><p>레아(rea-video)로 장면 경계를 검출해 <b>207개 샷</b>을 얻었고(1초 프레임보다 촘촘합니다), 자막 영역·오디오를 분리한 뒤 사람이 대표 프레임을 눈으로 확인했습니다. 이 영상은 편집된 강의 화면 녹화입니다: 터미널 TUI 전체 화면 + 우하단 얼굴 카메라 + 하단 자막 바가 기본이고, 일부 구간에만 카드가 드래그되는 편집 오버레이(모션 그래픽)가 얹힙니다.</p></div>
       <div><h3>레아(rea-video) 판정</h3><p>207개 샷을 나누고 99%를 '코드/템플릿 렌더', 1%를 3D, 0%를 정지 화면으로 분류했습니다. TUI 화면 녹화를 코드 렌더로 읽은 결과이며, 실제 화면은 터미널 녹화 + 우하단 얼굴 카메라 + 편집 자막입니다. 실제 UI 캡처·화면 녹화로 잡힌 구간은 24샷(길이의 16%), 자막 5,155줄, 음향 효과 29개 — 그중 10개가 텍스트·스티커가 튀어나오는 지점에 붙어 있습니다. VLM을 쓰지 않았으므로 이 분류는 픽셀 통계 기반의 추정입니다.</p></div>
       <div><h3>사실의 경계</h3><p>영상에서 설명하는 기능과 단축키는 <b>2026-10-29 게시 시점의 허더</b> 기준입니다. 설치 명령·옵션 이름·모델 버전은 이후 바뀔 수 있으므로, 실제 사용 전에는 <code>herdr --help</code>로 확인해야 합니다.</p></div>
       <div><h3>이 사이트의 성격</h3><p>dogebi의 독립 분석입니다. 원본 영상과 화면은 코드팩토리의 자료이며, 이 사이트는 원저작자나 허더 개발팀의 공식 문서가 아닙니다. 모든 판단은 타임코드 링크로 원본에서 확인할 수 있습니다.</p></div>
@@ -213,7 +213,7 @@ document.documentElement.dataset.theme=['light','dark'].includes(chosen)?chosen:
 </div>
 
 <noscript><p class="shell">이 사이트의 프레임 탐색에는 JavaScript가 필요합니다. <a href="https://youtu.be/1AlbTXb8oPc">원본 영상 보기</a>.</p></noscript>
-<script src="./data.js?v=3"></script>
-<script src="./app.js?v=3"></script>
+<script src="./data.js?v=4"></script>
+<script src="./app.js?v=4"></script>
 </body>
 </html>

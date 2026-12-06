@@ -9,7 +9,7 @@ python3 - "$WORK" <<'PY'
 import os, sys
 work = sys.argv[1]
 files = sorted(os.listdir(f"{work}/all"))
-sel = [{"t": i - 1, "src": files[i - 1]} for i in range(1, len(files) + 1, 2)]
+sel = [{"t": i - 1, "src": files[i - 1]} for i in range(1, len(files) + 1)]  # 1초 간격 · 빈 구간 0
 import json; json.dump(sel, open(f"{work}/selected.json", "w"))
 print("selected", len(sel), "frames")
 PY
